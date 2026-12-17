@@ -1014,7 +1014,21 @@ end
 
 local function ensure_instrument(name)
   local song = renoise.song()
-  local idx = (name == SCRATCH_NAME) and find_scratch_index() or find_instrument(name)
+  local idx
+  if name == SCRATCH_NAME then
+    idx = find_scratch_index()
+    if not idx then
+      -- a preview instrument saved in the song (it was saved while the
+      -- browser was open): take it over, so it is treated - and removed -
+      -- as ours. (Before, it was used without being recorded as the preview:
+      -- "The preview sample is no longer available", new instruments placed
+      -- after it, and it stayed in the song.)
+      idx = find_instrument(name)
+      if idx then S.scratch_inst = song:instrument(idx) end
+    end
+  else
+    idx = find_instrument(name)
+  end
   if not idx then
     C.quiet()
     local previous = song.selected_instrument_index
