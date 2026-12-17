@@ -104,7 +104,7 @@ local LOOP_ITEMS = { "Off", "Forward", "Reverse", "PingPong" }  -- = LOOP_MODE_*
 C.INTERP_ITEMS = { "None", "Linear", "Cubic", "Sinc" }   -- = INTERPOLATE_*
 
 local KIT_MODES = { "Drumkit", "Distribute", "Layer" }  -- Renoise keyzone terms
-C.VERSION = "1.4.5"
+C.VERSION = "1.4.6"
 C.LIST_BACK_ITEMS = { "Theme", "Dark", "Grey", "Light", "Custom" }
 C.LIST_BACK_COLORS = { false, { 28, 28, 32 }, { 80, 80, 84 }, { 224, 224, 228 } }
 C.LIST_TEXT_ITEMS = { "Auto", "Light", "Dark", "Custom" }

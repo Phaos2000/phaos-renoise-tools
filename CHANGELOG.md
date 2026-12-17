@@ -2,6 +2,14 @@
 
 ## Simple Browser
 
+### 1.4.6
+
+Changes since 1.4.5.
+
+**Fixed**
+- Loading a sample in a song that was saved while the browser was open no longer stops with "The preview sample is no longer available". Such a song already holds a `[Simple Browser Preview]` instrument. The browser now takes it over as its own preview instead of using it without recording it. Before, the same bug also placed loaded instruments after the preview instead of in its slot, and left the preview instrument in the song when the browser closed.
+- Version is 1.4.6 in `manifest.xml` and `C.VERSION`. Installer: [archives/SimpleBrowser-1.4.6.xrnx](archives/SimpleBrowser-1.4.6.xrnx).
+
 ### 1.4.5
 
 Changes since 1.4.4 hotfix 1.
